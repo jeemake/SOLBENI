@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cité Sol Béni</title>
+<meta name="description" content="Cité Sol Béni, Riviera M'Pouto, Abidjan. Un grand jardin habité. Koffi &amp; Diabaté Architectes, concours MOE, novembre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="bar__mark" href="#top" aria-label="Retour au début"><img class="bar__kd" src="assets/img/kd-logo-blanc.png" alt="Koffi &amp; Diabaté Architectes"><img class="bar__sb" src="assets/img/logo-sol-beni-encre.png" alt="La Cité Sol Béni"></a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#projet">Projet</a>
+    <a href="#plans">Plans</a>
+    <a href="#typologies">Typologies</a>
+    <a href="#vues">Vues</a>
+  </nav>
+  <span class="bar__progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="loopfade hero__media" style="--poster:url(assets/video/hero-drone.jpg)">
+    <video class="hero__video" autoplay muted playsinline poster="assets/video/hero-drone.jpg" data-autoplay data-loopfade>
+      <source src="assets/video/hero-drone.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero__veil"></div>
+  <div class="hero__logo">
+    <video class="logo-anim" muted playsinline autoplay poster="assets/img/logo-sol-beni-blanc.png" aria-label="La Cité Sol Béni" data-logo>
+      <source src="assets/video/logo-blanc.webm" type="video/webm">
+    </video>
+    <img class="logo-still" src="assets/img/logo-sol-beni-blanc.png" alt="La Cité Sol Béni">
+  </div>
+  <div class="hero__foot grid">
+    <p class="hero__place">Riviera M'Pouto, Abidjan</p>
+    <p class="hero__lede">Un grand jardin habité entre la ville et la lagune Ébrié. 61 logements sur 2,2 hectares.</p>
+    <a class="hero__down" href="#projet">Découvrir le projet</a>
+  </div>
+</section>
+
+<!-- ============ I. LE PROJET ============ -->
+<section class="part" id="projet">
+  <header class="part__head grid">
+    <span class="part__num">I</span>
+    <h2 class="part__title">Le projet</h2>
+  </header>
+
+  <article class="note grid">
+    <div class="note__text">
+      <p class="note__first">À la Riviera M'Pouto, entre la ville et la lagune Ébrié, la Cité Sol Béni s'ouvre comme une respiration&#8239;: un grand jardin habité où l'architecture se fait discrète pour laisser la première place au végétal.</p>
+      <p>Sur deux hectares, 61 logements — 40 appartements et 21 villas — se répartissent en deux zones reliées par des cheminements ombragés. Au nord, trois immeubles en R+3 se posent sur un socle animé par le centre de bien-être et les commerces&#8239;; au sud, villas en bande et villas «&#8239;jardin&#8239;» s'égrènent le long d'une allée plantée. Au cœur de l'ensemble, la voiture s'efface&#8239;: le sol appartient aux piétons, aux enfants et aux arbres.</p>
+      <p>Chaque logement est traversant et orienté nord-sud, chaque pièce s'ouvre sur le vert. Loggias profondes, débords de toiture et claustras en terre cuite filtrent la lumière et laissent passer la brise.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Site</dt><dd><b data-count="2.2" data-dec="1">2,2</b> ha</dd></div>
+      <div><dt>Logements</dt><dd><b data-count="61">61</b></dd></div>
+      <div><dt>Places de plain-pied</dt><dd><b data-count="202">202</b> <small>pour 126 demandées</small></dd></div>
+      <div><dt>Niveaux enterrés</dt><dd><b>0</b> <small>en contexte lagunaire</small></dd></div>
+    </dl>
+  </article>
+  <figure class="full full--axo">
+    <img src="assets/img/axo-ensemble.jpg" alt="Axonométrie de l'ensemble de la Cité Sol Béni" loading="lazy">
+  </figure>
+
+  <!-- Localisation -->
+  <section class="block" id="localisation">
+    <header class="block__head grid">
+      <h3>Localisation</h3>
+      <p>Le site se trouve à la Riviera M'Pouto, dans la commune de Cocody, à Abidjan. Il borde la lagune Ébrié au sud et l'avenue du Golf au nord. Cliquez sur le repère pour zoomer sur la parcelle.</p>
+    </header>
+    <div class="map full" data-reveal>
+      <img class="map__base" src="assets/img/localisation-base.jpg" alt="Vue satellite d'Abidjan avec la position du site Sol Béni" loading="lazy">
+      <svg class="map__svg" viewBox="0 0 1291 658" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle class="map__pulse" cx="817" cy="240" r="12"/>
+        <circle class="map__pulse map__pulse--2" cx="817" cy="240" r="12"/>
+        <circle class="map__dot" cx="817" cy="240" r="7"/>
+      </svg>
+      <button class="map__hit" style="--x:63.3%;--y:36.5%" aria-expanded="false" aria-controls="mapZoom">
+        <span>Sol Béni</span>
+      </button>
+      <figure class="map__zoom" id="mapZoom" aria-hidden="true">
+        <img src="assets/img/localisation-zoom.jpg" alt="Zoom sur la parcelle : entrée, Les Flamboyants, avenue du Golf, lagune Ébrié" loading="lazy">
+        <button class="map__close" aria-label="Fermer le zoom">Fermer</button>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Stratégie d'occupation -->
+  <section class="block" id="strategie">
+    <header class="block__head grid">
+      <h3>Stratégie d'occupation</h3>
+      <p>Le bâti se tient en lisière. Les immeubles se regroupent au nord, sur un socle actif. Les villas s'alignent au sud, le long d'une allée plantée. Le centre reste un sol libre, rendu aux piétons et aux arbres. Cliquez pour avancer d'une étape.</p>
+    </header>
+    <div class="story full" id="story">
+      <div class="story__frame">
+        <video id="storyA" muted playsinline preload="auto" poster="assets/video/diagramme-occupation.jpg"><source src="assets/video/diagramme-occupation-k.mp4" type="video/mp4"></video>
+        <video id="storyB" muted playsinline preload="none" aria-hidden="true"></video>
+        <button class="story__hit" aria-label="Étape suivante"></button>
+      </div>
+      <div class="story__bar grid">
+        <p class="story__cap" aria-live="polite"><span class="story__n"></span><span class="story__t"></span></p>
+        <ol class="story__steps" aria-label="Étapes"></ol>
+        <div class="story__nav">
+          <button class="story__prev" aria-label="Étape précédente">Précédent</button>
+          <button class="story__next">Suivant</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programme -->
+  <section class="block" id="programme">
+    <header class="block__head grid">
+      <h3>Programme</h3>
+      <p>Un ensemble résidentiel locatif haut de gamme. Survolez un chiffre pour le situer sur le site.</p>
+    </header>
+    <div class="prog__img full" data-reveal>
+      <img src="assets/img/programme.jpg" alt="Axonométrie du programme sur le site de 2,2 hectares" loading="lazy">
+      <svg class="prog__svg" viewBox="40 88 1140 612" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g data-spot="club"><circle cx="848" cy="163" r="22"/></g>
+        <g data-spot="piscine"><circle cx="830" cy="262" r="58"/></g>
+        <g data-spot="pilotis"><circle cx="780" cy="385" r="70"/></g>
+        <g data-spot="parking"><circle cx="720" cy="458" r="22"/><circle cx="458" cy="612" r="22"/></g>
+        <g data-spot="logements"><circle cx="420" cy="555" r="85"/></g>
+        <g data-spot="commerces"><circle cx="292" cy="540" r="40"/></g>
+      </svg>
+    </div>
+    <ul class="prog__list grid">
+      <li data-spot="logements"><b data-count="40">40</b><span>appartements<small>F2 à F5, zone A</small></span></li>
+      <li data-spot="commerces"><b data-count="3159" data-sep>3 159</b><span>m² de commerces et bien-être</span></li>
+      <li data-spot="piscine"><b data-count="12">12</b><span>villas avec piscine<small>F4, F5, F6, zone B</small></span></li>
+      <li data-spot="pilotis"><b data-count="9">9</b><span>villas sur pilotis<small>F4, F5, zone B</small></span></li>
+      <li data-spot="club"><b>1</b><span>club house et piscine commune</span></li>
+      <li data-spot="parking"><b data-count="202">202</b><span>places de plain-pied</span></li>
+    </ul>
+  </section>
+
+  <!-- Confort par l'architecture -->
+  <section class="block" id="concept">
+    <header class="block__head grid">
+      <h3>Le confort par l'architecture</h3>
+      <p>Chaque logement est traversant. Les débords de toiture portent l'ombre sur les façades. Les claustras en terre cuite filtrent la lumière et laissent passer la brise. Le confort naît de l'architecture avant de naître de la technique.</p>
+    </header>
+    <figure class="bio full" data-reveal>
+      <img src="assets/img/coupe-bioclimatique.jpg" alt="Coupe bioclimatique de la zone A : séjours traversants, patio planté, parking sous pilotis" loading="lazy">
+      <svg viewBox="0 0 2000 1009" role="img" aria-labelledby="bioTitle" class="bio__svg">
+        <title id="bioTitle">Soleil haut sur la façade, ventilation traversante des séjours vers le patio</title>
+        <defs>
+          <marker id="ahB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5fb4ea"/></marker>
+          <marker id="ahY" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f2c81e"/></marker>
+        </defs>
+        <!-- cotes et écritures -->
+        <g class="bio__dims">
+          <path class="bio__dimline" d="M80 38 H2000"/>
+          <path class="bio__tick" d="M670 32 l12 12 M682 32 l-12 12 M814 32 l12 12 M826 32 l-12 12 M1060 32 l12 12 M1072 32 l-12 12 M1306 32 l12 12 M1318 32 l-12 12 M1686 32 l12 12 M1698 32 l-12 12"/>
+          <text x="345" y="66">Toiture plantée</text>
+          <text x="754" y="66">Balcon</text>
+          <text x="943" y="66">Séjour traversant</text>
+          <text x="1189" y="66">Patio</text>
+          <text x="1499" y="66">Séjour traversant</text>
+          <text x="1843" y="66">Toiture plantée</text>
+        </g>
+        <!-- soleil -->
+        <g class="bio__sun">
+          <circle cx="608" cy="133" r="58"/>
+          <path class="bio__ray bio__ray--main" d="M608 150 L682 745"/>
+          <path class="bio__ray" d="M590 172 L552 372"/>
+          <path class="bio__ray" d="M652 176 L715 335"/>
+        </g>
+        <!-- vent -->
+        <g class="bio__air">
+          <path style="--d:0s" d="M1765 400 C1680 405 1600 460 1525 435"/>
+          <path style="--d:.15s" d="M1395 462 C1300 455 1210 430 1162 380"/>
+          <path style="--d:.3s" d="M1115 420 C1060 470 930 445 852 434"/>
+          <path style="--d:.45s" d="M778 448 C700 440 620 425 572 382"/>
+          <path style="--d:.2s" d="M1765 545 C1660 545 1600 585 1527 575"/>
+          <path style="--d:.35s" d="M1482 580 C1400 582 1280 585 1192 592"/>
+          <path style="--d:.5s" d="M1132 576 C1030 580 940 583 866 585"/>
+          <path style="--d:.65s" d="M776 578 C700 565 610 545 570 505"/>
+          <path style="--d:.4s" d="M1760 688 C1660 690 1600 725 1525 715"/>
+          <path style="--d:.55s" d="M1470 718 C1380 720 1290 722 1200 726"/>
+          <path style="--d:.7s" d="M1114 718 C1030 720 940 722 866 725"/>
+          <path style="--d:.85s" d="M776 722 C700 718 625 700 580 656"/>
+          <path style="--d:.6s" d="M1692 795 C1620 830 1560 822 1488 840"/>
+          <path style="--d:.9s" d="M796 822 C720 815 660 805 612 776"/>
+        </g>
+        <text class="bio__vent" x="1813" y="352">Ventilation</text>
+        <text class="bio__vent" x="1813" y="384">traversante séjour</text>
+        <text class="bio__park" x="1188" y="842">PARKING</text>
+      </svg>
+    </figure>
+    <ul class="keys grid">
+      <li><i class="k k--sun"></i>Soleil haut, façades à l'ombre</li>
+      <li><i class="k k--air"></i>Ventilation traversante nord-sud</li>
+      <li><i class="k k--claustra"></i>Claustras en terre cuite</li>
+      <li><i class="k k--green"></i>Toitures et patios plantés</li>
+    </ul>
+  </section>
+</section>
+
+<!-- ============ II. PLANS ============ -->
+<section class="part part--plans" id="plans">
+  <header class="part__head grid">
+    <span class="part__num">II</span>
+    <h2 class="part__title">Les plans</h2>
+    <p class="part__intro">Faites défiler les planches. Dessinez directement sur le plan pour commenter&#8239;: le trait s'efface après deux secondes et demie.</p>
+  </header>
+
+  <div class="viewer" id="viewer">
+    <div class="viewer__tools">
+      <div class="viewer__groups" role="tablist" aria-label="Groupes de planches"></div>
+      <div class="ink-tools">
+        <button class="ink-toggle is-on" aria-pressed="true" title="Activer ou couper le crayon (D)">Crayon</button>
+        <button class="ink-color is-on" data-color="#b4532a" aria-label="Encre latérite"><i style="background:#b4532a"></i></button>
+        <button class="ink-color" data-color="#2f6f80" aria-label="Encre lagune"><i style="background:#2f6f80"></i></button>
+        <button class="ink-clear" title="Effacer les traits">Effacer</button>
+        <button class="viewer__fs" title="Plein écran (F)">Plein écran</button>
+      </div>
+    </div>
+    <div class="viewer__stage" data-ink>
+      <div class="viewer__track"></div>
+      <button class="viewer__nav viewer__nav--prev" aria-label="Planche précédente">‹</button>
+      <button class="viewer__nav viewer__nav--next" aria-label="Planche suivante">›</button>
+    </div>
+    <div class="viewer__foot">
+      <p class="viewer__cap" aria-live="polite"></p>
+      <span class="viewer__count"></span>
+    </div>
+    <div class="viewer__thumbs" aria-label="Toutes les planches"></div>
+  </div>
+</section>
+
+<!-- ============ III. TYPOLOGIES ============ -->
+<section class="part part--typo" id="typologies">
+  <header class="part__head grid">
+    <span class="part__num">III</span>
+    <h2 class="part__title">Les typologies</h2>
+    <p class="part__intro">Six appartements en zone A, six villas en zone B. Chaque pièce s'ouvre sur le vert. Le crayon fonctionne aussi sur les plans.</p>
+  </header>
+
+  <div class="typo" id="typo">
+    <nav class="typo__menu" aria-label="Typologies">
+      <div class="typo__zone"><p>Appartements, zone A</p><div class="typo__group" data-zone="A"></div></div>
+      <div class="typo__zone"><p>Villas, zone B</p><div class="typo__group" data-zone="B"></div></div>
+    </nav>
+    <div class="typo__head">
+      <h3 class="typo__title"><span></span></h3>
+      <p class="typo__sub"></p>
+      <div class="typo__levels" hidden></div>
+    </div>
+    <div class="typo__plan" data-ink>
+      <img alt="" id="typoImg">
+      <figure class="typo__key"><img alt="Situation du logement dans la zone" id="typoKey"></figure>
+    </div>
+    <div class="typo__rooms" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ IV. VUES ============ -->
+<section class="part part--vues" id="vues">
+  <header class="part__head grid">
+    <span class="part__num">IV</span>
+    <h2 class="part__title">Vivre à Sol Béni</h2>
+    <p class="part__intro">Un parcours de l'entrée de la cité jusqu'aux séjours des villas.</p>
+  </header>
+
+  <div class="reel" id="reel"></div>
+
+
+  <section class="block" id="perspectives">
+    <header class="block__head grid">
+      <h3>Perspectives</h3>
+      <p>Faites glisser pour parcourir les vues. Cliquez sur une image pour l'agrandir.</p>
+    </header>
+    <div class="strip" id="strip" tabindex="0" aria-label="Galerie de perspectives"></div>
+  </section>
+
+  <section class="block" id="references">
+    <header class="block__head grid">
+      <h3>Références et matériaux</h3>
+      <p>Volumes simples, teintes claires, matières naturelles. Elles patinent avec le temps et, à mesure que les plantations grandissent, les bâtiments s'effacent jusqu'à faire du site un parc.</p>
+    </header>
+    <div class="refs grid">
+      <button class="refs__item" data-full="assets/img/materiautheque.jpg"><img src="assets/img/materiautheque.jpg" alt="Matériauthèque : enduits, terre cuite, pierres, bois" loading="lazy"><span>Matériauthèque</span></button>
+      <button class="refs__item" data-full="assets/img/references.jpg"><img src="assets/img/references.jpg" alt="Référence : Casa Patio à Matosinhos, Souto de Moura" loading="lazy"><span>Casa Patio, Matosinhos — Souto de Moura</span></button>
+    </div>
+  </section>
+</section>
+
+<footer class="foot grid">
+  <div class="foot__logo">
+    <video class="logo-anim" muted playsinline preload="none" poster="assets/img/logo-sol-beni-encre.png" data-inview data-once aria-label="La Cité Sol Béni"><source src="assets/video/logo-encre.webm" type="video/webm"></video>
+    <img class="logo-still" src="assets/img/logo-sol-beni-encre.png" alt="La Cité Sol Béni">
+  </div>
+  <div class="foot__txt">
+    <img src="assets/img/kd-logo-transparent.png" alt="Koffi &amp; Diabaté Architectes" width="200">
+    <p>Cité Sol Béni — Concours de maîtrise d'œuvre, novembre 2026.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <img alt="">
+  <button class="lightbox__close" aria-label="Fermer">Fermer</button>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
