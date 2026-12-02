@@ -1,4 +1,4 @@
-/* Cité Sol Béni — présentation interactive V2 */
+/* Cité Sol Béni - présentation interactive V2 */
 (() => {
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
@@ -64,10 +64,10 @@ const TYPOS = [
 ];
 
 const SHOTS = [
-  ["v03-entree", "L'entrée de la cité", "On entre par une allée plantée. La signalétique se lit dans le mur."],
-  ["v01-rue", "La rue des immeubles", "Les immeubles R+3 de la zone A, sur leur socle actif."],
   ["v04-bien-etre", "Le centre de bien-être", "Au pied des immeubles, ouvert sur la rue."],
-  ["v02-elevation", "L'élévation du complexe", "Volumes simples, teintes claires, matières naturelles."],
+  ["v04b-bien-etre-2", "Le centre de bien-être, depuis la rue", "Le socle actif se prolonge le long de la rue plantée."],
+  ["v04c-facade-est", "La façade est", "Les pignons portent les motifs de la cité, derrière une rangée de palmiers."],
+  ["v03-entree", "L'entrée de la cité", "On entre par une allée plantée. La signalétique se lit dans le mur."],
   ["v06-cour-claustra", "La cour jardin", "Les claustras en terre cuite filtrent la lumière et la brise."],
   ["v05-vis-a-vis", "Les appartements en vis-à-vis", "Des circulations ouvertes, ventilées et plantées."],
   ["v08-sejour-appart", "Le séjour d'un appartement", "Traversant, ouvert sur la loggia et le jardin."],
@@ -75,7 +75,7 @@ const SHOTS = [
   ["v09-villa-f5", "Villa F5, séjour sur patio", "Le séjour se prolonge sur le patio planté."],
   ["v10-villa-f6", "Villa F6, séjour", "Grand volume, ouvert sur la terrasse et la piscine."],
 ];
-const STILLS = ["vue-01","vue-20","vue-21","vue-22","vue-23-0","vue-36","vue-37","vue-52","vue-53","vue-54","vue-55","vue-56","vue-28","vue-29","vue-39","vue-40","vue-45","vue-48","vue-49","vue-50","vue-57","vue-58","vue-59"];
+const STILLS = ["vue-01","vue-53","vue-23-0","vue-36","vue-37","vue-52","vue-54","vue-56","vue-28","vue-29","vue-39","vue-40","vue-45","vue-48","vue-60","vue-49","vue-50","vue-57","vue-58","vue-59"];
 
 // Stratégie d'occupation : un clic = une étape. "to" = instant d'arrêt dans le diagramme (s).
 const STEPS = [
@@ -239,10 +239,25 @@ function buildTypos() {
     const tot = (L.tot || []).map(([name, m]) => { delay += step * 2; return `<li class="tot" style="transition-delay:${delay.toFixed(2)}s"><i></i><span>${name}</span><em>${m} m²</em></li>`; }).join("");
     rooms.innerHTML = `${hd}<ul class="rooms">${li}${tot}</ul>`;
   }
+  // Le plan se cale en haut ; s'il touche encore le plan de situation (bas droite), on le réduit.
+  const plan = $(".typo__plan", root), keyBox = $(".typo__key", root);
+  function fit() {
+    if (!img.naturalWidth) return;
+    img.classList.remove("is-narrow");
+    const W = plan.clientWidth, H = plan.clientHeight, s = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s, x1 = (W + w) / 2;
+    const kw = keyBox.offsetWidth, kh = keyBox.offsetHeight, gap = 16;
+    if (x1 > W - kw - gap && h > H - kh - gap) {
+      plan.style.setProperty("--keyw", kw + gap + "px");
+      img.classList.add("is-narrow");
+    }
+  }
+  img.addEventListener("load", fit); key.addEventListener("load", fit);
+  new ResizeObserver(fit).observe(plan);
   function setImg(src, k) {
     img.classList.add("is-swap");
     const pre = new Image(); pre.src = src;
-    pre.decode().catch(() => {}).then(() => { img.src = src; key.src = k; requestAnimationFrame(() => img.classList.remove("is-swap")); });
+    pre.decode().catch(() => {}).then(() => { img.src = src; key.src = k; fit(); requestAnimationFrame(() => img.classList.remove("is-swap")); });
   }
   function show(id, lvl = 0) {
     const t = TYPOS.find((x) => x.id === id), my = ++token;
@@ -283,12 +298,35 @@ function buildReel() {
   strip.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 function bindLightbox() {
-  const dlg = $("#lightbox"), im = $("img", dlg);
+  // Image agrandie : on passe d'une image à l'autre du même groupe (flèches, clavier, glisser).
+  const dlg = $("#lightbox"), im = $("img", dlg), count = $(".lightbox__count", dlg);
+  const prev = $(".lightbox__nav--prev", dlg), next = $(".lightbox__nav--next", dlg);
+  let list = [], cur = 0;
+  const show = (i) => {
+    cur = (i + list.length) % list.length; const b = list[cur];
+    im.src = b.dataset.full; im.alt = b.querySelector("img")?.alt || "";
+    const many = list.length > 1;
+    prev.hidden = next.hidden = !many;
+    count.textContent = many ? `${cur + 1} / ${list.length}` : "";
+  };
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-full]"); if (!b) return;
-    im.src = b.dataset.full; im.alt = b.querySelector("img")?.alt || ""; dlg.showModal();
+    const b = e.target.closest("[data-full]"); if (!b || dlg.contains(b)) return;
+    const group = b.parentElement;
+    list = $$(":scope > [data-full]", group); show(list.indexOf(b));
+    dlg.showModal();
   });
-  dlg.addEventListener("click", () => dlg.close());
+  prev.addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); });
+  next.addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); });
+  im.addEventListener("click", (e) => { e.stopPropagation(); if (list.length > 1) show(cur + 1); });
+  let swiped = false;
+  dlg.addEventListener("click", () => { if (swiped) { swiped = false; return; } dlg.close(); });
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+  });
+  let sx = null;
+  dlg.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+  dlg.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50 && list.length > 1) { swiped = true; show(cur + (e.clientX < sx ? 1 : -1)); } sx = null; });
 }
 
 /* ================= BOUCLES EN FONDU =================

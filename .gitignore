@@ -3,3 +3,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Sources et sauvegardes, non utilisees par le site
+assets/img/Mise a jour images/
+assets/img/_avant-maj/
+assets/img/vue-53.png
