@@ -53,7 +53,7 @@ h1,h2,h3{font-weight:700;margin:0;letter-spacing:-.02em}
 .hero__media{position:absolute;inset:0}
 .hero__video{width:100%;height:100%;object-fit:cover}
 .hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,22,.35) 0%,rgba(15,25,22,.12) 35%,rgba(15,25,22,.12) 60%,rgba(15,25,22,.55) 100%)}
-.hero__logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(62vw,820px)}
+.hero__logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(62vw,820px);height:auto}
 .logo-static{display:block;width:100%;height:auto}
 .hero__foot{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);align-items:end}
 .hero__place{grid-column:1/4;margin:0;font-size:15px}
