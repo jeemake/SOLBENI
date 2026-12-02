@@ -54,12 +54,7 @@ h1,h2,h3{font-weight:700;margin:0;letter-spacing:-.02em}
 .hero__video{width:100%;height:100%;object-fit:cover}
 .hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,22,.35) 0%,rgba(15,25,22,.12) 35%,rgba(15,25,22,.12) 60%,rgba(15,25,22,.55) 100%)}
 .hero__logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(62vw,820px)}
-.logo-anim,.logo-still{width:100%;height:auto}
-.logo-still{display:none}
-.no-alpha .logo-anim{display:none}
-.no-alpha .logo-still{display:block}
-.hero__logo:not(.has-alpha) .logo-anim{position:absolute;inset:0;opacity:0;pointer-events:none}
-.hero__logo:not(.has-alpha) .logo-still{display:block}
+.logo-static{display:block;width:100%;height:auto}
 .hero__foot{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);align-items:end}
 .hero__place{grid-column:1/4;margin:0;font-size:15px}
 .hero__lede{grid-column:5/9;margin:0;text-align:center;font-size:clamp(16px,1.3vw,20px);line-height:1.45}

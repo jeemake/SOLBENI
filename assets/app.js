@@ -6,41 +6,6 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IMG = "assets/img/", VID = "assets/video/", TY = "assets/img/typo/";
 
-// Le logo fixe est visible dès le premier rendu. Sur les appareils Apple
-// mobiles (y compris les WebViews), ne pas démarrer le WebM du hero.
-const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
-const useStillLogo = isSafari || isAppleMobile || reduced;
-if (useStillLogo) document.documentElement.classList.add("no-alpha");
-
-const heroLogoVideo = $(".hero__logo [data-logo]");
-if (heroLogoVideo && !useStillLogo) {
-  const wrapper = heroLogoVideo.parentElement;
-  heroLogoVideo.addEventListener("loadeddata", () => {
-    try {
-      const probe = document.createElement("canvas");
-      probe.width = probe.height = 1;
-      const ctx = probe.getContext("2d");
-      const { videoWidth: w, videoHeight: h } = heroLogoVideo;
-      if (!ctx || !w || !h) return;
-      // Vérifier les pixels effectivement décodés, pas le support du codec seul.
-      const transparent = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]]
-        .every(([x, y]) => {
-          ctx.clearRect(0, 0, 1, 1);
-          ctx.drawImage(heroLogoVideo, x, y, 1, 1, 0, 0, 1, 1);
-          return ctx.getImageData(0, 0, 1, 1).data[3] === 0;
-        });
-      if (transparent) wrapper.classList.add("has-alpha");
-    } catch {
-      // Si le navigateur bloque la lecture des pixels, garder le PNG.
-    }
-    if (!wrapper.classList.contains("has-alpha")) heroLogoVideo.pause();
-  }, { once: true });
-  heroLogoVideo.addEventListener("error", () => wrapper.classList.remove("has-alpha"));
-  heroLogoVideo.play().catch(() => wrapper.classList.remove("has-alpha"));
-}
-
 /* ================= DONNÉES ================= */
 const PLANCHES = [
   { g: "Ensemble", f: "planche-07", t: "Plan de masse" },
