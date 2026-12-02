@@ -58,6 +58,8 @@ h1,h2,h3{font-weight:700;margin:0;letter-spacing:-.02em}
 .logo-still{display:none}
 .no-alpha .logo-anim{display:none}
 .no-alpha .logo-still{display:block}
+.hero__logo:not(.has-alpha) .logo-anim{position:absolute;inset:0;opacity:0;pointer-events:none}
+.hero__logo:not(.has-alpha) .logo-still{display:block}
 .hero__foot{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);align-items:end}
 .hero__place{grid-column:1/4;margin:0;font-size:15px}
 .hero__lede{grid-column:5/9;margin:0;text-align:center;font-size:clamp(16px,1.3vw,20px);line-height:1.45}
