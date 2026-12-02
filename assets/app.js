@@ -443,14 +443,25 @@ function observe() {
   const cnt = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { counters(e.target); cnt.unobserve(e.target); } }), { threshold: .4 });
   $$(".facts, .prog__list").forEach((el) => cnt.observe(el));
   $$("video[data-loopfade]").forEach(loopFade);
+  // Lecture automatique, y compris sur téléphone : les navigateurs mobiles n'acceptent
+  // qu'une vidéo réellement muette et lue dans la page (pas en plein écran).
+  $$("video").forEach((v) => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  });
+  // Si le téléphone refuse quand même (mode économie d'énergie), on relance au premier toucher.
+  const blocked = new Set();
+  const tryPlay = (v) => { const p = v.play(); if (p) p.then(() => blocked.delete(v)).catch(() => blocked.add(v)); };
+  const unlock = () => blocked.forEach((v) => { if (v.dataset.visible !== "0") tryPlay(v); });
+  ["touchstart", "pointerdown", "scroll"].forEach((t) => addEventListener(t, unlock, { passive: true }));
   // vidéos : lecture seulement quand elles sont visibles
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target; v.dataset.visible = e.isIntersecting ? "1" : "0";
-    if (v.dataset.once !== undefined) { if (e.isIntersecting && !v.dataset.done && !reduced) { v.preload = "auto"; v.play().catch(() => {}); v.dataset.done = "1"; } return; }
-    if (e.isIntersecting && !reduced) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    if (v.dataset.once !== undefined) { if (e.isIntersecting && !v.dataset.done) { v.preload = "auto"; tryPlay(v); v.dataset.done = "1"; } return; }
+    if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; tryPlay(v); } else { v.pause(); blocked.delete(v); }
   }), { threshold: .2 });
   $$("video[data-inview]").forEach((v) => vio.observe(v));
-  if (reduced) $$("video[data-autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+  $$("video[data-autoplay]").forEach((v) => { v.dataset.visible = "1"; tryPlay(v); });
   // barre et progression
   const bar = $("#bar"), prog = $("#progress"), hero = $(".hero");
   const links = $$(".bar__nav a"), secs = links.map((a) => $(a.getAttribute("href")));
